@@ -2,45 +2,39 @@ name: Daily README update
 
 on:
   schedule:
-    - cron: "30 3 * * *"   # 03:30 UTC = 9:00 AM IST
-  workflow_dispatch:        # lets you run it manually
+    - cron: "0 9 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-readme
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Update recent projects in README
+      - name: Update README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: python3 .github/scripts/update_readme.py
+
+      - name: Commit and push if changed
         run: |
-          python3 - <<'PY'
-          import json, re, datetime, urllib.request
-
-          url = "https://api.github.com/users/AmanMalviya08/repos?sort=pushed&per_page=10"
-          repos = json.load(urllib.request.urlopen(url))
-          repos = [r for r in repos if not r["fork"] and r["name"] != "AmanMalviya08"][:5]
-
-          today = datetime.datetime.utcnow().strftime("%d %b %Y")
-          lines = [f"- [{r['name']}]({r['html_url']}) (last push: {r['pushed_at'][:10]})" for r in repos]
-          block = ("<!--RECENT:START-->\n## 🕒 Recently Worked On\n" + "\n".join(lines)
-                   + f"\n\n_Last updated: {today}_\n<!--RECENT:END-->")
-
-          text = open("README.md", encoding="utf-8").read()
-          pattern = r"<!--RECENT:START-->.*?<!--RECENT:END-->"
-          if re.search(pattern, text, flags=re.S):
-              text = re.sub(pattern, lambda m: block, text, flags=re.S)
-          else:
-              text = text.rstrip() + "\n\n" + block + "\n"
-          open("README.md", "w", encoding="utf-8").write(text)
-          PY
-
-      - name: Commit and push
-        run: |
+          if git diff --quiet -- README.md; then
+            echo "No changes to commit"
+            exit 0
+          fi
           git config user.name "AmanMalviya08"
           git config user.email "amanmalviya794@gmail.com"
           git add README.md
-          git diff --cached --quiet || git commit -m "docs: daily README update"
+          git commit -m "docs: refresh profile README"
+          git pull --rebase
           git push
