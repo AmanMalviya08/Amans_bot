@@ -1,0 +1,20 @@
+name: Test auto commit
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "AmanMalviya08"
+          git config user.email "amanmalviya794@gmail.com"
+          git commit --allow-empty -m "test: automatic commit"
+          git push
