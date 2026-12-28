@@ -2,8 +2,7 @@ name: Daily README update
 
 on:
   schedule:
-    - cron: "0 9 * * *"
-      timezone: "Asia/Kolkata"
+    - cron: "30 3 * * *" # 9:00 AM Asia/Kolkata (UTC+5:30)
   workflow_dispatch:
 
 permissions:
@@ -18,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
       - name: Update README
         env:

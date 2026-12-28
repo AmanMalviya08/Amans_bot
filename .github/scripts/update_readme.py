@@ -139,6 +139,32 @@ def render_recent(repos):
     return "\n".join(lines)
 
 
+TIPS = [
+    "Index the fields you filter and sort on, then check the query plan.",
+    "Keep secrets in environment variables, never in the repository.",
+    "Validate every API input on the server, not only in the app.",
+    "Use FlatList for long lists in React Native.",
+    "Paginate list endpoints before the data grows.",
+    "Check authorization on each record, not just the user's role.",
+    "Make payment webhooks safe to receive twice.",
+    "Add timeouts to every external API call.",
+    "Write small commits with clear messages.",
+    "Measure performance before and after optimizing.",
+]
+
+
+def render_daily(now):
+    """A section that changes once per UTC day, so each day has a new commit."""
+    tip = TIPS[now.toordinal() % len(TIPS)]
+    return "\n".join([
+        "## 📅 Daily Dev Note",
+        "",
+        f"> {tip}",
+        "",
+        f"_Auto-updated on {now:%d %b %Y} (UTC)_",
+    ])
+
+
 def replace_section(text, name, body):
     """Replace one marked section, or append it if it has no markers yet."""
     start, end = f"<!--{name}:START-->", f"<!--{name}:END-->"
@@ -161,6 +187,7 @@ def main():
         repos = fetch_repos()
         updated = replace_section(original, "STATS", render_stats(user, repos))
         updated = replace_section(updated, "RECENT", render_recent(repos))
+        updated = replace_section(updated, "DAILY", render_daily(datetime.now(timezone.utc)))
         if updated == original:
             print("README already up to date")
         else:
