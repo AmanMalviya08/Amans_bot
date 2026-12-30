@@ -54,9 +54,9 @@
 <!--DAILY:START-->
 ## 📅 Daily Dev Note
 
-> Measure performance before and after optimizing.
+> Index the fields you filter and sort on, then check the query plan.
 
-_Auto-updated on 29 Dec 2026 (UTC)_
+_Auto-updated on 30 Dec 2026 (UTC)_
 <!--DAILY:END-->
 
 <!--STATS:START-->
@@ -74,7 +74,7 @@ _Auto-updated on 29 Dec 2026 (UTC)_
 
 | Project | Description | Language | ⭐ | Last push (UTC) |
 |---|---|---|:---:|---|
-| [Amans\_bot](https://github.com/AmanMalviya08/Amans_bot) | Amans\_bot bot for take leads | — | 0 | 29 Dec 2026 |
+| [Amans\_bot](https://github.com/AmanMalviya08/Amans_bot) | Amans\_bot bot for take leads | — | 0 | 30 Dec 2026 |
 | [Mern-Gyani](https://github.com/AmanMalviya08/Mern-Gyani) | Mern-Gyani | — | 0 | 28 Dec 2026 |
 | [bill-app-frontend](https://github.com/AmanMalviya08/bill-app-frontend) | bill-app-frontend | JavaScript | 0 | 10 Dec 2026 |
 | [Bill-app-backend](https://github.com/AmanMalviya08/Bill-app-backend) | _No description yet_ | JavaScript | 0 | 09 Dec 2026 |
